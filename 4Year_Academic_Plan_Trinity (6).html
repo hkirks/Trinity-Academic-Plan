@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Year Academic Plan — Trinity Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5EDCF;
+    --gold-mid: #E8D89A;
+    --black: #1A1A1A;
+    --white: #FFFFFF;
+    --off-white: #FAFAF7;
+    --gray: #6B6B6B;
+    --border: #D8C98A;
+    --row-alt: #FBF7EC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'EB Garamond', serif;
+    background: var(--off-white);
+    color: var(--black);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--black);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-header .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .site-header .sub-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: #999;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .gold-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, #E8D89A 60%, transparent 100%);
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.10);
+    border-top: 4px solid var(--gold);
+  }
+
+  .page-inner {
+    padding: 36px 44px 48px;
+  }
+
+  /* ── Page title ── */
+  .page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .title-rule {
+    border: none;
+    border-top: 2px solid var(--gold);
+    margin-bottom: 28px;
+  }
+
+  /* ── Section banner ── */
+  .section-banner {
+    background: var(--black);
+    padding: 8px 16px;
+    margin: 28px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-banner::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 18px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-banner span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  /* ── Info row ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  /* ── Form fields ── */
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .field-group input[type="text"],
+  .field-group textarea,
+  .field-group select {
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--black);
+    padding: 4px 2px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+  .field-group input[type="text"]:focus,
+  .field-group textarea:focus,
+  .field-group select:focus {
+    border-bottom-color: var(--gold);
+  }
+  .field-group textarea {
+    resize: vertical;
+    min-height: 52px;
+    border: 1.5px solid var(--border);
+    padding: 6px 8px;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .field-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  /* ── Course Plan Table ── */
+  .course-table-wrap {
+    overflow-x: auto;
+    margin-top: 4px;
+  }
+  table.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.course-table th {
+    background: var(--black);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 9px 8px;
+    text-align: center;
+    border: 1px solid #333;
+  }
+  table.course-table th.subj-th {
+    text-align: left;
+    width: 130px;
+  }
+  table.course-table .grade-group th {
+    background: #2A2A2A;
+    color: #CCC;
+    font-size: 8px;
+    letter-spacing: 0.10em;
+    padding: 5px 6px;
+    border-top: 2px solid var(--gold);
+  }
+  table.course-table td {
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.course-table tr:nth-child(odd) td {
+    background: var(--row-alt);
+  }
+  table.course-table tr:nth-child(even) td {
+    background: var(--white);
+  }
+  table.course-table td.subj-cell {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    line-height: 1.4;
+    background: var(--gold-light) !important;
+    border-right: 2px solid var(--gold);
+  }
+  table.course-table td.na-cell {
+    text-align: center;
+    color: #BBB;
+    font-style: italic;
+    font-size: 11px;
+    background: #F0F0F0 !important;
+  }
+
+  /* ── Inputs inside table ── */
+  .course-table input[type="text"],
+  .course-table select,
+  .course-table textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--black);
+    padding: 2px 2px;
+    outline: none;
+  }
+  .course-table input[type="text"]:focus,
+  .course-table select:focus {
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .course-table select,
+  .course-table .course-select {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'EB Garamond', serif;
+    font-size: 9px;
+    color: var(--black);
+    padding: 2px 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .course-table select:focus,
+  .course-table .course-select:focus {
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  /* Auto-growing course text areas */
+  .course-table .course-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'EB Garamond', serif;
+    font-size: 9px;
+    color: var(--black);
+    padding: 2px 2px;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    min-height: 22px;
+    max-height: calc(9px * 1.4 * 3 + 4px);
+    line-height: 1.4;
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .course-table .course-input:focus {
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* Checkboxes in table */
+  .cb-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .cb-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--gray);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cb-group input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 11px;
+    height: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  /* Center G9 Honors checkbox */
+  table.course-table td:nth-child(3) {
+    text-align: center;
+  }
+  table.course-table td:nth-child(3) .cb-group {
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Counselor Notes ── */
+  .notes-area {
+    margin-top: 4px;
+  }
+  .notes-area textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid var(--border);
+    background: var(--off-white);
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--black);
+    padding: 10px 12px;
+    outline: none;
+    resize: vertical;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .notes-area textarea:focus {
+    border-color: var(--gold);
+  }
+
+  /* ── Print button ── */
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .btn-primary:hover { background: #b8922e; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--gold); }
+
+  /* ── Page break hint ── */
+  .page-break-hint {
+    border-top: 2px dashed var(--border);
+    margin: 36px 0 28px;
+    position: relative;
+  }
+  .page-break-hint span {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    padding: 0 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #BBB;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; }
+    .actions { display: none; }
+    .page-break-hint { border-top: 1px solid #CCC; }
+    .site-header { background: black; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.course-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    td.subj-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="logo-text">Trinity Academy</div>
+    <div class="sub-text">College Counseling</div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<div class="page">
+  <div class="page-inner">
+
+    <!-- ── Page 1 Title ── -->
+    <h1 class="page-title">4-Year Academic Plan</h1>
+    <p class="page-subtitle">Conference Planning Form &nbsp;•&nbsp; Trinity Academy</p>
+    <hr class="title-rule">
+
+    <!-- ── Student Info ── -->
+    <div class="info-grid">
+      <div class="field-group">
+        <label>Student Name</label>
+        <input type="text" placeholder="">
+      </div>
+      <div class="field-group">
+        <label>Current Grade</label>
+        <input type="text" placeholder="">
+      </div>
+      <div class="field-group">
+        <label>School Year</label>
+        <input type="text" placeholder="">
+      </div>
+      <div class="field-group">
+        <label>Date</label>
+        <input type="text" placeholder="">
+      </div>
+    </div>
+
+    <!-- ── Academic Reflection ── -->
+    <div class="section-banner"><span>Academic Reflection</span></div>
+
+    <div class="field-group">
+      <label>Time on schoolwork when you DON'T have a test the next day?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Time on schoolwork when you DO have a test the next day?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+    <div class="field-group">
+      <label>To what extent do your grades reflect your academic potential in each class? Please explain.</label>
+      <textarea rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label>How would you rate your study habits on a 1–5 scale? (5 is highest)</label>
+      <select>
+        <option value="">— Select —</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>Would you like to elaborate on your study habits?</label>
+      <textarea rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label>How would you rate the amount of sleep you are getting on a 1–5 scale? (5 is highest)</label>
+      <select>
+        <option value="">— Select —</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    </div>
+
+    <!-- ── Interests & Involvement ── -->
+    <div class="section-banner"><span>Interests &amp; Involvement</span></div>
+
+    <div class="field-group">
+      <label>Do you have a deep, enduring interest that energizes you? Please explain.</label>
+      <textarea rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Are you investing your own independent time in it? If not, would you like to?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Would you like to be more involved at church?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Is there a nonprofit you'd like to volunteer at regularly?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Do you have a job? If so, what is it?</label>
+      <textarea class="course-input" rows="1"></textarea>
+    </div>
+
+    <!-- ── Course Recommendations ── -->
+    <div class="section-banner"><span>Course Recommendations for Next Year</span></div>
+
+    <div class="field-group">
+      <label>Have you been (or do you expect to be) recommended for Honors or AP classes for next year? If so, list them:</label>
+      <textarea rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Are you considering registering for any advanced classes for which you have NOT been recommended? If so, list them:</label>
+      <textarea rows="3"></textarea>
+    </div>
+
+    <!-- ── Page 2 ── -->
+    <div style="page-break-before: always; break-before: page;"></div>
+
+    <h1 class="page-title">4-Year Course Plan</h1>
+    <p class="page-subtitle" style="font-size:13px; margin-bottom:18px;">For each grade level, enter courses and levels. For future grades, enter what you currently plan to take.</p>
+    <hr class="title-rule">
+
+    <!-- ── Course Table ── -->
+    <div class="course-table-wrap">
+      <table class="course-table">
+        <colgroup>
+          <col style="width: 110px"> <!-- Subject -->
+          <col style="width: 17%">   <!-- G9 Course -->
+          <col style="width: 3.5%">  <!-- G9 Honors -->
+          <col style="width: 12%">   <!-- G10 Course -->
+          <col style="width: 5%">    <!-- G10 Hon/AP -->
+          <col style="width: 14%">   <!-- G11 Course -->
+          <col style="width: 5%">    <!-- G11 Hon/AP -->
+          <col style="width: 14%">   <!-- G12 Course -->
+          <col style="width: 5%">    <!-- G12 Hon/AP -->
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="subj-th" rowspan="2">Subject</th>
+            <th colspan="2">Grade 9</th>
+            <th colspan="2">Grade 10</th>
+            <th colspan="2">Grade 11</th>
+            <th colspan="2">Grade 12</th>
+          </tr>
+          <tr class="grade-group">
+            <th>Course</th>
+            <th>Honors</th>
+            <th>Course</th>
+            <th>Hon/AP</th>
+            <th>Course</th>
+            <th>Hon/AP</th>
+            <th>Course</th>
+            <th>Hon/AP</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Literature --><tr>
+            <td class="subj-cell">Literature</td>
+            <td><textarea class="course-input" rows="1">Lit of Early Western Civilization</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1">Lit of Modern Western Civ</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1">American Lit</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            
+            <td><textarea class="course-input" rows="1">Literature of Ideas</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+          </tr>
+
+          <!-- History --><tr>
+            <td class="subj-cell">History</td>
+            <td><textarea class="course-input" rows="1">History of Early Western Civilization</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>History of Modern Western Civ</option>
+                <option>European History</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>US History</option>
+                <option>AP US History</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+            
+            <td><textarea class="course-input" rows="1">History of Ideas</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td><tr>
+            <td class="subj-cell">Math</td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>Algebra I</option>
+                <option>Geometry</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>Geometry</option>
+                <option>Algebra II</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>Algebra II</option>
+                <option>AFM</option>
+                <option>Precalculus</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>AFM</option>
+                <option>Statistics</option>
+                <option>Precalculus</option>
+                <option>Calculus AB</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Science --><tr>
+            <td class="subj-cell">Science</td>
+            <td><textarea class="course-input" rows="1">Biology</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1">Chemistry</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1">Physics</textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            
+            <td>
+              <select class="course-select">
+                <option value="">— Select —</option>
+                <option>Chemistry</option>
+                <option>Environmental Science</option>
+              </select>
+            </td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Language --><tr>
+            <td class="subj-cell">Language</td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+            
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Religious Studies --><tr>
+            <td class="subj-cell">Religious Studies &amp;<br>Linguistic Arts</td>
+            <td colspan="2" style="text-align:center;"><textarea class="course-input" rows="2" style="width:100%; text-align:center; font-style:italic;">Biblical Theory / Logic II&#10;(Fall / Spring)</textarea></td>
+            <td colspan="2" style="text-align:center;"><textarea class="course-input" rows="2" style="width:100%; text-align:center; font-style:italic;">Ethics / Rhetoric&#10;(Fall / Spring)</textarea></td>
+            <td colspan="2" style="text-align:center;"><textarea class="course-input" rows="2" style="width:100%; text-align:center; font-style:italic;">Apologetics / Rhet II&#10;(Fall / Spring)</textarea></td>
+            <td colspan="2" style="text-align:center;"><textarea class="course-input" rows="2" style="width:100%; text-align:center; font-style:italic;">Senior Writing&#10;(Yearlong)</textarea></td>
+          </tr>
+
+          <!-- Fine Arts -->
+          <tr>
+            <td class="subj-cell">Fine Arts</td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Academic Electives -->
+          <tr>
+            <td class="subj-cell">Academic Electives</td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+            <td><textarea class="course-input" rows="1"></textarea></td>
+            <td>
+              <div class="cb-group">
+                <label><input type="checkbox"> Honors</label>
+                <label><input type="checkbox"> AP</label>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Counselor Notes ── -->
+    <div class="section-banner"><span>Counselor Notes</span></div>
+    <p style="font-family:'EB Garamond',serif; font-size:13px; color:var(--gray); margin-bottom:10px;">Additional notes, goals, or action items from this conference:</p>
+    <div class="notes-area">
+      <textarea></textarea>
+    </div>
+
+    <!-- ── Actions ── -->
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="window.print()">Print Form</button>
+      <button class="btn btn-primary" onclick="window.print()">Save / Export PDF</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Info row fields restored to single-line -->
+<script>
+  // Auto-grow all course textareas, capped at 3 lines
+  const LINE_HEIGHT = 9 * 1.4;
+  const MAX_HEIGHT = LINE_HEIGHT * 3 + 4;
+  function autoGrow(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, MAX_HEIGHT) + 'px';
+  }
+  document.querySelectorAll('.course-input').forEach(function(ta) {
+    ta.addEventListener('input', function() { autoGrow(this); });
+    autoGrow(ta); // init on load
+  });
+
+  // Restore info-grid textareas to look like single-line inputs
+  document.querySelectorAll('.info-grid textarea.course-input').forEach(function(ta) {
+    ta.style.minHeight = '22px';
+    ta.style.borderBottom = '1.5px solid var(--border)';
+  });
+</script>
+</body>
+</html>
